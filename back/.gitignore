@@ -1,0 +1,4 @@
+node_modules/
+# Working database, recreated from data/seed.json (npm run reset)
+data/db.json
+data/db.json.tmp

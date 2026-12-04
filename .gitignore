@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+
+# Local working database of the back-end (recreated from back/data/seed.json by `npm run reset`)
+back/data/db.json
+back/data/db.json.tmp
