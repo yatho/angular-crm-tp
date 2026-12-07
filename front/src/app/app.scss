@@ -1,0 +1,47 @@
+@use 'layout';
+
+:host {
+  display: block;
+}
+
+.skip-link {
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-primary);
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  position: absolute;
+  top: -4rem; // hidden above the viewport until it receives the keyboard focus
+  z-index: 10;
+
+  &:focus {
+    top: 0.5rem;
+  }
+}
+
+mat-toolbar {
+  @include layout.cluster(0.5rem);
+}
+
+.brand {
+  color: inherit;
+  font: var(--mat-sys-title-large);
+  margin-inline-end: 1rem;
+  text-decoration: none;
+}
+
+nav {
+  @include layout.cluster(0.25rem);
+
+  .active {
+    // The current page is also exposed to assistive technologies with `aria-current="page"`.
+    background: var(--mat-sys-secondary-container);
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+main:focus {
+  outline: none; // focus is only moved here programmatically (skip link), no ring needed
+}

@@ -1,0 +1,34 @@
+// Shared layout helpers, consumed with the Sass module system:
+//   @use 'layout';           (resolved through `stylePreprocessorOptions.includePaths`)
+//   .wrapper { @include layout.page; }
+
+$page-max-width: 64rem !default;
+$page-gap: 1.5rem !default;
+
+/// Centered page container with consistent horizontal padding.
+@mixin page($max-width: $page-max-width) {
+  box-sizing: border-box;
+  display: block;
+  margin-inline: auto;
+  max-width: $max-width;
+  padding: $page-gap;
+  width: 100%;
+}
+
+/// Horizontal group of items that wraps on small screens.
+@mixin cluster($gap: 1rem) {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap;
+}
+
+/// Accessible visually hidden text (still read by screen readers).
+@mixin visually-hidden {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}

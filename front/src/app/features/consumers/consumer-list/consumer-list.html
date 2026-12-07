@@ -1,0 +1,87 @@
+<div class="header">
+  <h1>Clients</h1>
+  <a matButton="filled" routerLink="/consumers/new">
+    <mat-icon>add</mat-icon>
+    Ajouter un client
+  </a>
+</div>
+
+<mat-form-field class="search">
+  <mat-label>Rechercher (nom, prénom, e-mail)</mat-label>
+  <input matInput type="search" autocomplete="off" [formField]="searchForm.query" />
+  <mat-icon matSuffix aria-hidden="true">search</mat-icon>
+</mat-form-field>
+
+<!-- Announced by screen readers each time the result count changes. -->
+<p class="visually-hidden" aria-live="polite">{{ total() }} clients trouvés</p>
+
+@if (consumers.isLoading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Chargement des clients" />
+}
+
+@if (consumers.error()) {
+  <div class="state" role="alert">
+    <p>Impossible de charger la liste des clients.</p>
+    <button matButton="outlined" type="button" (click)="consumers.reload()">Réessayer</button>
+  </div>
+} @else if (!consumers.isLoading() && rows().length === 0) {
+  <p class="state">Aucun client ne correspond à votre recherche.</p>
+} @else {
+  <table mat-table [dataSource]="rows()" [trackBy]="trackById">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Nom</th>
+      <td mat-cell *matCellDef="let consumer">
+        {{ consumer.civility }} {{ consumer.firstname }} {{ consumer.lastname }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>E-mail</th>
+      <td mat-cell *matCellDef="let consumer">{{ consumer.email }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef>Téléphone</th>
+      <td mat-cell *matCellDef="let consumer">{{ consumer.phone | phone }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="createdAt">
+      <th mat-header-cell *matHeaderCellDef>Créé le</th>
+      <td mat-cell *matCellDef="let consumer">{{ consumer.createdAt | date: 'shortDate' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+      <td mat-cell *matCellDef="let consumer">
+        <a
+          matIconButton
+          [routerLink]="['/consumers', consumer.id]"
+          [attr.aria-label]="'Modifier ' + consumer.firstname + ' ' + consumer.lastname"
+        >
+          <mat-icon>edit</mat-icon>
+        </a>
+        <button
+          matIconButton
+          type="button"
+          [attr.aria-label]="'Supprimer ' + consumer.firstname + ' ' + consumer.lastname"
+          (click)="confirmDelete(consumer)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+}
+
+<mat-paginator
+  aria-label="Pagination de la liste des clients"
+  showFirstLastButtons
+  [length]="total()"
+  [pageIndex]="page() - 1"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="pageSizeOptions"
+  (page)="onPage($event)"
+/>

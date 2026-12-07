@@ -1,0 +1,26 @@
+<a class="skip-link" href="/" (click)="skipToContent($event, main)">Aller au contenu principal</a>
+
+<mat-toolbar>
+  <a class="brand" routerLink="/">CRM</a>
+
+  @if (authentication.isAuthenticated()) {
+    <nav aria-label="Navigation principale">
+      <a matButton routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Accueil</a
+      >
+      <a matButton routerLink="/consumers" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >Clients</a
+      >
+    </nav>
+
+    <span class="spacer"></span>
+    <span class="user">{{ authentication.user()?.name }}</span>
+    <button matIconButton type="button" aria-label="Se déconnecter" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  }
+</mat-toolbar>
+
+<main #main id="main-content" tabindex="-1">
+  <router-outlet />
+</main>

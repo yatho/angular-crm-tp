@@ -1,0 +1,71 @@
+<h1>{{ isEdit() ? 'Modifier le client' : 'Nouveau client' }}</h1>
+
+@if (consumer.isLoading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Chargement du client" />
+} @else if (consumer.error()) {
+  <div class="state" role="alert">
+    <p>{{ notFound() ? "Ce client n'existe pas." : 'Impossible de charger ce client.' }}</p>
+    @if (!notFound()) {
+      <button matButton="outlined" type="button" (click)="consumer.reload()">Réessayer</button>
+    }
+    <a matButton routerLink="/consumers">Retour à la liste</a>
+  </div>
+} @else {
+  <form [formRoot]="consumerForm" class="form">
+    <fieldset class="civility">
+      <legend>Civilité</legend>
+      <mat-radio-group [formField]="consumerForm.civility" aria-label="Civilité">
+        <mat-radio-button value="M.">M.</mat-radio-button>
+        <mat-radio-button value="Mme">Mme</mat-radio-button>
+      </mat-radio-group>
+      @if (consumerForm.civility().touched()) {
+        @for (error of consumerForm.civility().errors(); track error.kind) {
+          <p class="field-error" role="alert">{{ error.message }}</p>
+        }
+      }
+    </fieldset>
+
+    <mat-form-field>
+      <mat-label>Prénom</mat-label>
+      <input matInput autocomplete="given-name" crmAutofocus [formField]="consumerForm.firstname" />
+      @for (error of consumerForm.firstname().errors(); track error.kind) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Nom</mat-label>
+      <input matInput autocomplete="family-name" [formField]="consumerForm.lastname" />
+      @for (error of consumerForm.lastname().errors(); track error.kind) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Adresse e-mail</mat-label>
+      <input matInput type="email" autocomplete="email" [formField]="consumerForm.email" />
+      @for (error of consumerForm.email().errors(); track error.kind) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Téléphone (facultatif)</mat-label>
+      <input matInput type="tel" autocomplete="tel" [formField]="consumerForm.phone" />
+      @for (error of consumerForm.phone().errors(); track error.kind) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    @for (error of consumerForm().errors(); track error.kind) {
+      <p class="field-error" role="alert">{{ error.message }}</p>
+    }
+
+    <div class="actions">
+      <a matButton routerLink="/consumers">Annuler</a>
+      <button matButton="filled" type="submit" [disabled]="consumerForm().submitting()">
+        {{ consumerForm().submitting() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+}

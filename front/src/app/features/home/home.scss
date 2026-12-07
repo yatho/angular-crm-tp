@@ -1,0 +1,9 @@
+@use 'layout';
+
+:host {
+  @include layout.page;
+}
+
+.actions {
+  @include layout.cluster;
+}

@@ -1,0 +1,31 @@
+@use 'layout';
+
+:host {
+  @include layout.page;
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.search {
+  width: min(100%, 28rem);
+}
+
+table {
+  width: 100%;
+}
+
+.state {
+  color: var(--mat-sys-on-surface-variant);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.visually-hidden {
+  @include layout.visually-hidden;
+}
